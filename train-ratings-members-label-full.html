@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Class of Trains in the UK – Members Edition (Episodes 1–4)</title>
+  <meta name="description" content="Members edition of the 'Class of trains in UK explained' series. Four 10-minute episodes, 30s per class, with narration and ratings." />
+  <meta name="robots" content="noindex, nofollow" />
+  <style>
+    :root {
+      --bg: #0b0b0e; --panel: #121218; --text: #e8e8ef; --muted: #bfc2d4;
+      --accent: #7dd3fc; --accent-2: #a78bfa; --card: #161622; --chip: #1e293b;
+      --border: #26263a; --good: #22c55e; --mid: #f59e0b; --low: #ef4444; --link: #93c5fd;
+      --shadow: 0 20px 30px rgba(0,0,0,.25);
+    }
+    * { box-sizing: border-box }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Inter, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji"; }
+    a { color: var(--link); text-decoration: none } a:hover { text-decoration: underline }
+    .container { max-width: 1100px; margin: 0 auto; padding: 24px }
+    header { position: sticky; top: 0; backdrop-filter: saturate(140%) blur(10px); background: rgba(11,11,14,.8); border-bottom: 1px solid var(--border); z-index: 10 }
+    header .inner { display:flex; align-items:center; gap:16px; padding: 14px 24px }
+    .brand { font-weight: 800; letter-spacing:.3px; font-size: 18px }
+    .tag { font-size: 12px; padding: 4px 8px; background: var(--chip); border: 1px solid var(--border); border-radius: 999px; color: var(--muted)}
+    .members { font-size:12px; padding: 4px 8px; border:1px dashed #579cff; color:#a5b4fc; border-radius:999px; background: rgba(99,102,241,.08) }
+    .searchbar { display:flex; gap: 10px; margin-left: auto; align-items:center }
+    .searchbar input{ width: 320px; max-width: 50vw; background: var(--panel); color: var(--text); border: 1px solid var(--border); padding: 10px 12px; border-radius: 12px; outline: none }
+    .searchbar button{ background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #0b0b0e; border: none; font-weight: 700; padding: 10px 14px; border-radius: 12px; cursor: pointer }
+    .hero { margin: 28px auto 16px; padding: 22px; background: radial-gradient(1200px 300px at 50% -100px, rgba(125,211,252,.18), transparent), var(--card); border:1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow) }
+    .hero h1 { margin: 0 0 6px; font-size: 28px; line-height: 1.2 }
+    .hero p { margin: 0; color: var(--muted) }
+    .meta { display:flex; gap:12px; flex-wrap:wrap; margin-top: 10px }
+    .chips { display:flex; gap:8px; flex-wrap:wrap }
+    .chip { padding: 6px 10px; border-radius: 999px; background: var(--chip); border:1px solid var(--border); color: var(--muted); font-size: 12px }
+    nav.tabs { margin: 20px 0 8px; display:flex; gap:8px; flex-wrap: wrap }
+    nav.tabs a { padding: 10px 14px; border-radius: 12px; background: var(--panel); border:1px solid var(--border); color: var(--text) }
+    nav.tabs a:hover { background: #191927 }
+    section.episode { margin: 14px 0 26px; padding: 16px; background: var(--card); border:1px solid var(--border); border-radius: 18px }
+    .episode h2 { margin: 0 0 8px; font-size: 22px }
+    .episode .note { color: var(--muted); margin: 0 0 12px }
+    .grid { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px }
+    @media (max-width: 900px){ .grid { grid-template-columns: 1fr } .searchbar input{max-width:100%} }
+    article.card { border:1px solid var(--border); background: linear-gradient(180deg, rgba(167,139,250,.06), transparent 120px), var(--panel); border-radius: 16px; padding: 14px; position: relative }
+    .title { display:flex; justify-content: space-between; gap:12px; align-items:flex-start }
+    .title h3 { margin:0; font-size: 16px; line-height: 1.3 }
+    .rating { font-weight:800; padding: 6px 10px; border-radius: 999px; background: #10101a; border: 1px solid var(--border) }
+    .rating.good { border-color: rgba(34,197,94,.5); box-shadow: 0 0 0 2px rgba(34,197,94,.2) inset }
+    .rating.mid { border-color: rgba(245,158,11,.5); box-shadow: 0 0 0 2px rgba(245,158,11,.2) inset }
+    .rating.low { border-color: rgba(239,68,68,.5); box-shadow: 0 0 0 2px rgba(239,68,68,.2) inset }
+    .body { font-size: 14px; color: var(--muted); margin-top: 8px }
+    .tools { display:flex; gap:10px; margin-top: 10px; flex-wrap:wrap }
+    .btn { padding: 8px 10px; border-radius: 10px; background: var(--card); border: 1px solid var(--border); color: var(--text); font-size: 13px; cursor: pointer }
+    .btn:hover { background: #1c1c2a }
+    footer { margin: 40px 0 20px; color: var(--muted); text-align:center }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0 }
+    .hidden { display:none }
+    .pill { font-size: 12px; padding: 4px 8px; border:1px solid var(--border); background: var(--chip); border-radius:999px; color: var(--muted) }
+    .toc { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px }
+    .download { margin-left: 8px }
+    .kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #0f172a; border: 1px solid #1f2a44; padding: 2px 6px; border-radius: 6px; color: #93c5fd; font-size: 12px }
+    .banner { background: #0f172a; border-bottom:1px solid var(--border); color:#c7d2fe; text-align:center; padding:10px 16px; }
+  </style>
+</head>
+<body>
+  <div class="banner">Members Edition — hosted on your secure portal</div>
+  <header>
+    <div class="inner">
+      <div class="brand">Class of Trains in the UK <span class="tag">Episodes 1–4</span> <span class="members">Members‑Only</span></div>
+      <div class="searchbar">
+        <input id="q" type="search" placeholder="Search a class (e.g., 170, Pendolino, Javelin)..." aria-label="Search train classes" />
+        <button id="clearBtn" title="Clear search">Clear</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <h1>Class of trains in UK — explained</h1>
+      <p>This **members-only** edition includes every script and rating, organised into four 10-minute episodes (30 seconds per class).</p>
+      <div class="meta">
+        <div class="chips">
+          <span class="chip">10 min / episode</span>
+          <span class="chip">30s per class</span>
+          <span class="chip">Ratings included</span>
+          <span class="chip">Private access</span>
+        </div>
+        <div class="toc">
+          <a class="pill" href="#ep1">Ep 1: Intercity & High-Speed</a>
+          <a class="pill" href="#ep2">Ep 2: Regional DMUs</a>
+          <a class="pill" href="#ep3">Ep 3: EMUs & Commuter</a>
+          <a class="pill" href="#ep4">Ep 4: Freight & Underground</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- EPISODE 1 -->
+    <section id="ep1" class="episode">
+      <h2>🎙 Episode 1 – Modern Intercity & High‑Speed</h2>
+      <p class="note">20 classes • 30 seconds each</p>
+      <div id="grid-1" class="grid" data-episode="1"></div>
+    </section>
+
+    <!-- EPISODE 2 -->
+    <section id="ep2" class="episode">
+      <h2>🚆 Episode 2 – Regional DMUs & Suburban Workhorses</h2>
+      <p class="note">20 classes • 30 seconds each</p>
+      <div id="grid-2" class="grid" data-episode="2"></div>
+    </section>
+
+    <!-- EPISODE 3 -->
+    <section id="ep3" class="episode">
+      <h2>⚡ Episode 3 – Modern EMUs & Commuter Stock</h2>
+      <p class="note">20 classes • 30 seconds each</p>
+      <div id="grid-3" class="grid" data-episode="3"></div>
+    </section>
+
+    <!-- EPISODE 4 -->
+    <section id="ep4" class="episode">
+      <h2>🚂 Episode 4 – Freight, Heritage & Underground</h2>
+      <p class="note">20 classes • 30 seconds each</p>
+      <div id="grid-4" class="grid" data-episode="4"></div>
+    </section>
+
+    <footer>
+      <p>Members Edition. Press <span class="kbd">/</span> to focus search.</p>
+    </footer>
+  </main>
+
+  <script>
+    // --- Full dataset for all 4 episodes (title, rating, text, badge class, keywords) ---
+    const EPISODES = {
+      1: [
+        ["Class 43 – HST","8/10","Introduced in the 1970s but still running in parts of Scotland and for Network Rail. The growl of a 43 power car is iconic — the sound of British Rail’s golden era. Despite its age, it’s quick, comfy, and still turns heads.","good","43 hst high speed"],
+        ["Class 180 – Adelante","6.5/10","A sleek 125 mph diesel set used by Hull Trains and Grand Central. Notorious for reliability issues but genuinely fast and smooth when it’s behaving. Looks great, though.","mid","180 adelante intercity"],
+        ["Class 220 – Voyager","6/10","CrossCountry’s long-distance diesel. Compact, air-conditioned, and often packed. Strong acceleration but cramped for long rides.","low","220 voyager crosscountry"],
+        ["Class 221 – Super Voyager","6.5/10","Like the 220 but tilt-enabled and built tougher. Good for West Coast curves but the tilting kit adds weight and maintenance headaches.","mid","221 super voyager tilt west coast"],
+        ["Class 222 – Meridian","7/10","Midlands Main Line’s evolution of the Voyager. Better interiors, quieter ride, and classy nose design. Still diesel, though.","mid","222 meridian midlands"],
+        ["Class 390 – Pendolino","8/10","The backbone of Avanti West Coast. Smooth, fast, tilting at 125 mph. Cabin feels a bit dated now but the motion is signature UK high-speed.","good","390 pendolino wcml tilt"],
+        ["Class 395 – Javelin","9/10","Britain’s only domestic “Shinkansen”-derived EMU, running at 140 mph on HS1. Quiet, sleek, and very Japanese in its precision.","good","395 javelin hs1 southeastern"],
+        ["Class 800 – IET (bi-mode)","8/10","Hitachi’s new-gen intercity unit for GWR and LNER. Fast and clean but the engines under the floor make a diesel drone. Good all-rounder.","good","800 iet bimode hitachi gwr lner"],
+        ["Class 801 – Azuma (electric)","8.5/10","Pure electric sibling of the 800. Silent, smooth, stylish interiors — this is what the Azuma brand was built for.","good","801 azuma electric lner"],
+        ["Class 802 – Bi-mode IET","8/10","Stronger engines for gradients in Devon and Cornwall. Otherwise much like the 800. Feels solid and dependable.","good","802 bimode cornwall devon gwr tpe hull lumo"],
+        ["Class 803 – Lumo (electric)","7.5/10","No diesel, no frills. Budget high-speed done right — blue seats, power sockets, quiet hum. Lumo’s all-electric pride.","good","803 lumo electric"],
+        ["Class 805 – Avanti (bi-mode)","8.5/10","Newest Hitachi for Avanti, entering service 2025. Promises reliability and less diesel noise. A fresh start after Voyagers.","good","805 avanti bimode"],
+        ["Class 807 – Avanti (electric)","8.5/10","Sleek electric cousin to the 805. Lightweight, energy-efficient, looks futuristic — the next Pendolino, without the tilt.","good","807 avanti electric"],
+        ["Class 810 – EMR Aurora","9/10","Bright interiors, better acceleration, and those signature angular lights. Hitachi’s best iteration yet.","good","810 emr aurora hitachi"],
+        ["Class 91 – InterCity 225 loco","8/10","The electric legend of the East Coast. Three decades on and still a beast — when coupled with Mk4 coaches, it just feels right.","good","91 intercity 225 electric loco"],
+        ["Class 755 – Bi-mode Civity","8.5/10","Stadler’s clever middle-power-pack design for Greater Anglia. Quiet, airy, and smooth. Swiss precision on UK rails.","good","755 stadler bimode civity greater anglia"],
+        ["Class 769 – Bi-mode Conversion","5.5/10","Old 319 EMUs reborn with diesel engines. Brilliant idea, mixed results — useful, but heavy and sluggish.","low","769 bimode conversion 319"],
+        ["Class 799 – HydroFLEX","7/10","Hydrogen demonstrator built from a 319. Only in testing, but exciting glimpse of a greener future.","mid","799 hydrogen hydroflex"],
+        ["Class 600 – Hydrogen 2.0","8/10","The upgraded HydroFLEX II. Sleeker, purpose-built, and vital for decarbonisation. We’ll see it in service soon.","good","600 hydrogen hydroflex 2"],
+        ["Class 398 – Cardiff Tram-Train","8/10","New Stadler Citylink fleet linking heavy rail and light rail. Modern, comfortable, and flexible for urban Wales.","good","398 cardiff tram train stadler citylink"]
+      ],
+      2: [
+        ["Class 150 – Sprinter","7/10","Introduced in the mid-1980s and still everywhere from Cornwall to Cumbria. A clunky classic with that familiar engine growl. Big windows, basic seats, and bulletproof reliability.","good","150 sprinter regional"],
+        ["Class 153 – Single-Car Sprinter","6/10","Half a 155 turned into its own mini train. Great for branch lines and request stops, but rattly and loud inside. Feels like a bus on rails.","mid","153 single car sprinter"],
+        ["Class 155 – Sprinter Twin","6.5/10","Short-lived two-car version before being split into 153s. A bit obscure now, but solid design and great visibility for the driver’s cab.","mid","155 sprinter twin"],
+        ["Class 156 – Super Sprinter","8/10","Comfortable seating and smooth acceleration make this one of the best regional DMUs ever built. Reliable and still beloved by ScotRail fans.","good","156 super sprinter"],
+        ["Class 158 – Express Sprinter","8/10","Built for longer distances—Northern, ScotRail, TfW. Air-con, 90 mph top speed, and that signature humming diesel sound. Ageing gracefully.","good","158 express sprinter"],
+        ["Class 159 – South Western Express","8.5/10","Basically a 158 with posh interiors. Used between London and Exeter. Quiet, comfy, and always looks smart in SWR colours.","good","159 swr express"],
+        ["Class 165 – Networker Turbo","7.5/10","A solid commuter DMU from the early ’90s. Still used by Chiltern and GWR. Tough, simple, no-nonsense.","good","165 networker turbo"],
+        ["Class 166 – Turbo Express","8/10","The faster sibling with air-con and a sleeker look. A bit of luxury for its era, and still great out of Paddington to Oxford or Bristol.","good","166 turbo express"],
+        ["Class 168 – Clubman","8.5/10","The first “Turbostar” for Chiltern Railways. Feels modern even today — fast, quiet, and business-class-leaning interiors.","good","168 clubman turbostar"],
+        ["Class 170 – Turbostar","9/10","One of Britain’s most successful DMUs — runs for ScotRail, CrossCountry, EMR, you name it. Spacious, smooth, and dependable.","good","170 turbostar"],
+        ["Class 171 – Turbostar (Dual Mode)","7.5/10","Almost identical to the 170 but adapted for dual operation. Southern’s link between diesel and electric worlds.","good","171 turbostar dual mode"],
+        ["Class 172 – Turbostar 2","8/10","A quieter, lighter improvement used by West Midlands Trains and London Overground (Gospel Oak to Barking). Nice interiors and great acceleration.","good","172 turbostar 2"],
+        ["Class 175 – CAF Coradia","7.5/10","Stylish Spanish design with curved ends. Fast and comfy, but reliability’s mixed. Beautiful on the Cambrian lines.","good","175 caf coradia"],
+        ["Class 185 – Siemens Desiro DMU","8/10","TransPennine’s muscular DMU — 100 mph and serious grunt up the Pennines. Bit noisy, but strong performer.","good","185 siemens desiro dmu"],
+        ["Class 195 – CAF Civity","8.5/10","Northern’s new-generation DMU. Modern cab, LED lighting, plug sockets — everything the Pacers weren’t.","good","195 caf civity northern"],
+        ["Class 196 – West Midlands Civity","8.5/10","Sister to the 195 but refined — nice seats, sharp acceleration, and quiet cabins. Great commuter design.","good","196 west midlands civity"],
+        ["Class 230 – D78 Conversion","6/10","Upcycled from old District Line stock. Cool eco-idea, mixed execution. When it works, it’s smooth; when it doesn’t, it’s sidelined.","mid","230 d78 conversion"],
+        ["Class 614 / 756 – Stadler Bi-modes (TfW)","8.5/10","Brand-new Swiss-built units coming online now. Battery + diesel + electric flexibility. They look futuristic — can’t wait to ride one.","good","614 756 stadler tfw bimode"],
+        ["Class 20 – English Electric Heritage","7/10","Small, angular, and surprisingly enduring. Now used for special workings and heritage tours. Old but charming.","good","20 english electric heritage"],
+        ["Class 37 – “The Growler”","9/10","Iconic nose, thunderous engine note — used since the 1960s and still working Network Rail test trains today. Pure nostalgia.","good","37 growler heritage test trains"]
+      ],
+      3: [
+        ["Class 321 – Anglia Electric","7/10","A 1980s workhorse from the Network SouthEast era. Sturdy, boxy, and still humming between Norwich and London — a real survivor of the blue-stripe age.","good","321 anglia electric"],
+        ["Class 323 – “Whine Machine”","8/10","Those traction motors sing like a sci-fi film. Quick acceleration, comfy seats, and recently refreshed for West Midlands and Northern.","good","323 whine machine"],
+        ["Class 350 – Desiro Electric","8/10","Siemens’ dependable all-rounder. Smooth, solid, and perfect for West Coast commutes. Not exciting, but always on time.","good","350 desiro electric"],
+        ["Class 360 – Desiro Airport Express","7.5/10","Once flew up and down to Stansted and Heathrow. Big windows, spacious cabins, and that clean, crisp acceleration.","good","360 desiro airport express"],
+        ["Class 380 – ScotRail Desiro","8.5/10","Distinctive sweeping front, lovely interiors, and reliable in Scotland’s coastal winds. Feels more continental than British.","good","380 scotrail desiro"],
+        ["Class 385 – Hitachi ScotRail","9/10","Modern, fast, whisper-quiet, and built for Edinburgh-Glasgow. Stylish design, great lighting — the future of Scottish electric.","good","385 hitachi scotrail"],
+        ["Class 387 – Electrostar","8/10","The ultimate evolution of the Electrostar family. Runs for GWR, Gatwick Express and Thameslink. Fast, bright, dependable.","good","387 electrostar"],
+        ["Class 700 – Thameslink Desiro City","7/10","Cross-London commuter beast. Huge capacity, air-con, fast acceleration — but seats like concrete. Functional, not fun.","mid","700 thameslink desiro city"],
+        ["Class 701 – Arterio (SWR)","8.5/10","Brand-new Aventra fleet finally rolling out. Sleek, modern, and long overdue — smart lighting and quiet motors.","good","701 arterio swr"],
+        ["Class 710 – London Overground Aventra","8.5/10","Bright orange, fast off the line, and the definition of reliability on the GOBLIN and Watford routes. Big windows, open walk-throughs.","good","710 london overground aventra"],
+        ["Class 720 – Greater Anglia Aventra","8/10","Long trains for long commutes. Quiet, spacious, great acceleration. Interiors are a bit clinical but brilliant for capacity.","good","720 greater anglia aventra"],
+        ["Class 730 – West Midlands Aventra","8.5/10","New fleet for the Midlands. Feels like a mini Class 720 — same tech, new colours. A big upgrade for Birmingham’s suburbs.","good","730 west midlands aventra"],
+        ["Class 745 – Intercity Civity","9/10","Stadler’s long, low-floor beauty for Greater Anglia. Wide doors, comfortable seats, and ultra-quiet. A superb design.","good","745 intercity civity"],
+        ["Class 755 – Bi-mode Civity (reprise)","8.5/10","Hybrid version with a power pack in the middle. It switches from diesel to electric like magic — a true Swiss-engineered gem.","good","755 bimode civity reprise"],
+        ["Class 777 – Merseyrail Stadler","9/10","Game-changer for Liverpool. USB ports, air-con, battery tech on the way. Bright, friendly, and seriously quiet.","good","777 merseyrail stadler"],
+        ["Class 378 – Capitalstar (Overground)","8.5/10","Walk-through interiors pioneered for London. Big windows, strong cooling, perfect for short urban runs.","good","378 capitalstar overground"],
+        ["Class 707 – City Bee","7.5/10","Originally South Western, now with Southeastern. Super-smooth and modern but a bit soulless inside.","mid","707 city bee"],
+        ["Class 717 – Great Northern Suburban","8/10","Essentially a Class 700 tuned for short runs. Faster doors, good visibility, and strong air-con.","good","717 great northern suburban"],
+        ["Class 379 – Electrostar (Standby)","8/10","Smart, comfortable with plug sockets and recliners — a cut above for commuters. Hopefully we see them return to service.","good","379 electrostar standby"],
+        ["Class 390 – Pendolino (overlap)","8/10","Already covered in Ep 1 but worth mentioning as the long-distance EMU icon. Tilts, glides, and still a joy to ride.","good","390 pendolino overlap"]
+      ],
+      4: [
+        ["Class 08 – Shunter","8/10","Since 1953 these chunky blue-and-yellow workhorses have pushed and pulled everything in yards nationwide. Simple, rugged, unforgettable.","good","08 shunter yard"],
+        ["Class 09 – Heavy Shunter","7.5/10","The souped-up cousin of the 08 with more speed for depot work. Still chugging at heritage lines and depots today — proof that good engineering lasts forever.","good","09 shunter heavy"],
+        ["Class 47 – Brush Type 4","8/10","The face of BR in the ’70s and ’80s. You still spot them on charters and test trains. Big, boxy, and full of nostalgia.","good","47 brush type 4"],
+        ["Class 57 – Reskinned Rescuer","8/10","Re-engined 47s with a second life. They rescue broken Pendolinos and haul the Night Riviera. Reliable, versatile, and tough.","good","57 reengined rescuer"],
+        ["Class 59 – Freightliner Muscle","9/10","Built for Mendip stone trains and still ruling heavy freight. American-style power and brute strength — a diesel built to haul mountains.","good","59 freightliner muscle"],
+        ["Class 60 – Heavy Freight Diesel","8.5/10","British-built powerhouse from the ’90s. Massive torque, slow acceleration, pure grunt. Understated excellence.","good","60 heavy freight diesel"],
+        ["Class 66 – The Workhorse","9/10","Everywhere you look — the Class 66 rules UK freight. Reliable, loud, and unmissable. Love it or loathe it, it is modern rail freight.","good","66 freight workhorse"],
+        ["Class 67 – Express Freight / Charter","8/10","Sleek, fast diesel loco — still used on the Caledonian Sleeper and charters. Feels refined and powerful at 125 mph.","good","67 express sleeper charter"],
+        ["Class 68 – Modern Mixed-Traffic","9/10","Stylish blue DRS locos with that deep growl. Hauls everything from charters to nuclear trains. Brilliant all-rounder.","good","68 modern mixed traffic drs"],
+        ["Class 69 – Reborn Freight Loco","8/10","Class 56 bodies, Class 66 engines — a Frankenstein that actually works. Smart rebuilds keeping heritage hardware alive.","good","69 reengineered freight"],
+        ["Class 70 – Freightliner Powerhouse","7.5/10","Distinctive “Bulldog nose” and modern electronics. Efficient but divisive in looks — a Marmite train.","mid","70 freightliner powerhouse"],
+        ["Class 73 – Electro-Diesel","8/10","Unique Southern Region hybrid — runs on third rail and diesel. Still essential for engineering trains.","good","73 electro diesel"],
+        ["Class 86 – AC Freightliner","7.5/10","Old but gold. Once ruled intercity routes, now hauls freight. That classic whine still echoes across the WCML.","mid","86 ac freightliner"],
+        ["Class 88 – Bi-Mode Freight","9/10","Modern evolution — electric and diesel. Quiet, efficient, green. Proof that freight can innovate too.","good","88 bi mode freight"],
+        ["Class 90 – Electric Loco","8.5/10","Elegant and fast — used for both Greater Anglia and freight. Quietly powerful and sleek in motion.","good","90 electric loco"],
+        ["Class 91 – InterCity 225 Loco","8/10","Still hauling test trains and charters. That sharp nose and whirring motor sound defined the East Coast Main Line.","good","91 intercity 225 test charter"],
+        ["Class 92 – Eurotunnel Freight","8.5/10","Dual-voltage beasts built for the Channel Tunnel. Heavy, complex, and unstoppable. Europe-ready British power.","good","92 eurotunnel freight"],
+        ["London Underground 1972 Stock – Bakerloo","7/10","Bakerloo Line’s classic. Worn but lovable, screeching through tunnels with pure ’70s character.","mid","london underground 1972 bakerloo"],
+        ["London Underground 1995 / 1996 Stock – Northern & Jubilee","8.5/10","Northern and Jubilee Lines. Smooth, reliable, with that iconic motor whine. Still feel modern today.","good","london underground 1995 1996 northern jubilee"],
+        ["S7 / S8 Stock – Sub-Surface Lines","9/10","The big Metropolitan, Circle, and District Line sets. Air-con, open gangways, bright interiors — the best Tube stock yet.","good","s7 s8 subsurface metropolitan circle district"]
+      ]
+    };
+
+    // Render helper
+    function createCard([title, rating, text, badge='good', keys='']) {
+      const article = document.createElement('article');
+      article.className = 'card';
+      article.dataset.class = keys;
+      article.innerHTML = `
+        <div class="title">
+          <h3>${title}</h3>
+          <div class="rating ${badge}">${rating}</div>
+        </div>
+        <div class="body">${text}</div>
+        <div class="tools"><button class="btn copy">Copy script</button></div>
+        <pre class="sr-only">${text} Rating: ${rating}.</pre>
+      `;
+      return article;
+    }
+
+    function renderEpisode(ep, gridId){
+      const grid = document.getElementById(gridId);
+      grid.innerHTML = '';
+      EPISODES[ep].forEach(item => grid.appendChild(createCard(item)));
+    }
+
+    // Render all
+    renderEpisode(1,'grid-1');
+    renderEpisode(2,'grid-2');
+    renderEpisode(3,'grid-3');
+    renderEpisode(4,'grid-4');
+
+    // Search + copy handlers
+    const q = document.querySelector('#q');
+    const clearBtn = document.querySelector('#clearBtn');
+    function applyFilter() {
+      const term = (q.value || '').trim().toLowerCase();
+      document.querySelectorAll('article.card').forEach(c => {
+        const hay = (c.dataset.class + ' ' + c.textContent).toLowerCase();
+        c.classList.toggle('hidden', term && !hay.includes(term));
+      });
+    }
+    q.addEventListener('input', applyFilter);
+    clearBtn.addEventListener('click', () => { q.value=''; applyFilter(); q.focus(); });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); q.focus(); }
+    });
+    document.addEventListener('click', (ev)=>{
+      const btn = ev.target.closest('.btn.copy');
+      if (!btn) return;
+      const pre = btn.parentElement.parentElement.querySelector('pre.sr-only');
+      if (!pre) return;
+      navigator.clipboard.writeText(pre.textContent.trim())
+        .then(() => { btn.textContent = 'Copied!'; setTimeout(()=>btn.textContent='Copy script', 1200); })
+        .catch(() => { btn.textContent = 'Copy failed'; setTimeout(()=>btn.textContent='Copy script', 1200); });
+    });
+  </script>
+</body>
+</html>
